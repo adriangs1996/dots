@@ -1,29 +1,50 @@
-
-# Create an event so aerospace can comunicate with
-# sketchybar and define the workspaces as aerospace
-# provides them
-#
-
-WORKSPACES=$(aerospace list-workspaces --monitor focused)
-# for monitor in $(aerospace list-monitors | awk '{print $1}'); do
-for space_id in $(aerospace list-workspaces --monitor focused); do
-	space=(
-	icon="󰊠"
-	space="$space_id"
-	display="$(((monitor%2)+1))"
-	icon.padding_left=7
-	icon.padding_right=7
-	background.color=0x9b9B9B9B
-	icon.color=0xff89DCEB
-	background.corner_radius=5
-	background.height=25
-	background.drawing=off
-	label.drawing=off
-	script="$PLUGIN_DIR/space.sh $space_id"
-	click_script="aerospace workspace $space_id" 
-)
-sketchybar --add space space."$space_id" center \
-	--subscribe space."$space_id" aerospace_workspace_change \
-	--set space."$space_id" "${space[@]}"
-done
+# WORKSPACES=$(aerospace list-workspaces --monitor focused)
+# for space_id in $(aerospace list-workspaces --monitor focused); do
+#   space=(
+#     icon="󰊠"
+#     space="$space_id"
+#     display="$(((monitor % 2) + 1))"
+#     icon.padding_left=7
+#     icon.padding_right=7
+#     background.color=0x9b9B9B9B
+#     icon.color=0xff9ccfd8
+#     background.corner_radius=5
+#     background.height=25
+#     background.drawing=off
+#     label.drawing=off
+#     script="$PLUGIN_DIR/space.sh $space_id"
+#     click_script="aerospace workspace $space_id"
+#   )
+#   sketchybar --add space space."$space_id" left \
+#     --subscribe space."$space_id" aerospace_workspace_change \
+#     --set space."$space_id" "${space[@]}"
 # done
+
+sketchybar --add event aerospace_workspace_change
+
+_ssdf_ws_icon() {
+  case "$1" in
+  1) printf "" ;; # Terminal
+  2) printf "" ;; # IDE
+  3) printf "" ;; # IDE
+  4) printf "" ;; # Testing
+  5) printf "󰺷" ;; # Browser
+  6) printf "" ;; # Communication
+  7) printf "" ;; # Music
+  *) printf "" ;;
+  esac
+}
+
+for _SSDF_WS_ID in $(aerospace list-workspaces --all); do
+  _SSDF_WS_ICON=$(_ssdf_ws_icon "${_SSDF_WS_ID}")
+
+  sketchybar --add item "workspace.${_SSDF_WS_ID}" left
+  sketchybar --subscribe "workspace.${_SSDF_WS_ID}" aerospace_workspace_change
+  sketchybar --set "workspace.${_SSDF_WS_ID}" \
+    background.corner_radius=5 \
+    background.height=20 \
+    background.color="${_SSDF_CM_SURFACE_0}" \
+    label.color="${_SSDF_CM_SUBTEXT_0}" \
+    label="${_SSDF_WS_ID}: ${_SSDF_WS_ICON}" \
+    script="${CONFIG_DIR}/plugins/workspaces.sh ${_SSDF_WS_ID}"
+done

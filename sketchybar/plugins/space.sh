@@ -5,20 +5,19 @@
 # https://felixkratz.github.io/SketchyBar/config/components#space----associate-mission-control-spaces-with-an-item
 #
 
-
 FOCUSED_WORKSPACE=$(aerospace list-workspaces --focused)
-used_spaces=$(aerospace list-workspaces --monitor focused  --empty no)
+used_spaces=$(aerospace list-workspaces --monitor focused --empty no)
 
 if [ "$1" = "$FOCUSED_WORKSPACE" ]; then
   icon="󰮯"
-  color="0xffF9E2AF"
+  color="0xfff9e2af"
 elif [[ ${used_spaces[@]} =~ "$1" ]]; then
   icon="󰊠"
-  color="0xffCBA6F7"
+  color="0xffcba6f7"
 else
   icon="󰊠"
-  # color=0xff89DCEB
-  color=0xffA6E3A1
+  color=0xff74c7ec
+  # color=0xffA6E3A1
 fi
 
 sketchybar --set "$NAME" icon="$icon" icon.color="$color"
