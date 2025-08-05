@@ -19,15 +19,31 @@
 ##     * background: surface 0
 ## ────────────────────────────────────────────────────────────────────────────
 
-export _SSDF_CM_MAUVE=0xffcba6f7
+# MOCHA
+export _SSDF_CM_MAUVE=0xffc099ff
 export _SSDF_CM_RED=0xfff38ba8
 export _SSDF_CM_YELLOW=0xfff9e2af
 export _SSDF_CM_GREEN=0xffa6e3a1
 export _SSDF_CM_TEAL=0xff94e2d5
-export _SSDF_CM_BLUE=0xff89b4fa
+export _SSDF_CM_BLUE=0xff65bcff
 export _SSDF_CM_SUBTEXT_1=0xffbac2de
 export _SSDF_CM_SUBTEXT_0=0xffa6adc8
 export _SSDF_CM_SURFACE_2=0xff585b70
 export _SSDF_CM_SURFACE_1=0xff45475a
 export _SSDF_CM_SURFACE_0=0xff313244
 export _SSDF_CM_MANTLE=0xff181825
+
+# MACCHIATO
+# export _SSDF_CM_MAUVE=0xffc6a0f6
+# export _SSDF_CM_RED=0xfff38ba8
+# export _SSDF_CM_YELLOW=0xffeed49f
+# export _SSDF_CM_GREEN=0xffa6da95
+# export _SSDF_CM_TEAL=0xff8bd5ca
+# export _SSDF_CM_BLUE=0xff8aadf4
+# export _SSDF_CM_SUBTEXT_1=0xffb8c0e0
+# export _SSDF_CM_SUBTEXT_0=0xffa5adcb
+# export _SSDF_CM_SURFACE_2=0xff5b6078
+# export _SSDF_CM_SURFACE_1=0xff494d64
+# export _SSDF_CM_SURFACE_0=0xff363a4f
+# export _SSDF_CM_MANTLE=0xff1e2030
+export TRANSPARENT=0x00000000

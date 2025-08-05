@@ -41,10 +41,19 @@ for _SSDF_WS_ID in $(aerospace list-workspaces --all); do
   sketchybar --add item "workspace.${_SSDF_WS_ID}" left
   sketchybar --subscribe "workspace.${_SSDF_WS_ID}" aerospace_workspace_change
   sketchybar --set "workspace.${_SSDF_WS_ID}" \
-    background.corner_radius=5 \
-    background.height=20 \
-    background.color="${_SSDF_CM_SURFACE_0}" \
-    label.color="${_SSDF_CM_SUBTEXT_0}" \
-    label="${_SSDF_WS_ID}: ${_SSDF_WS_ICON}" \
+    label.drawing=off \
+    icon.padding_left=20 \
+    icon.padding_right=20 \
+    background.padding_left=-5 \
+    background.padding_right=-5 \
+    icon="${_SSDF_WS_ID}" \
     script="${CONFIG_DIR}/plugins/workspaces.sh ${_SSDF_WS_ID}"
 done
+
+sketchybar --add bracket spaces '/workspace.*/' \
+  --set spaces background.border_width=2 \
+  background.border_color="${_SSDF_CM_BLUE}" \
+  background.corner_radius=15 \
+  background.color="${_SSDF_CM_MANTLE}" \
+  background.height=40 \
+  background.drawing=on

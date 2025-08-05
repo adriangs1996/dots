@@ -14,11 +14,7 @@ if [[ -z "${_SSDF_WS_FOCUSED}" ]]; then
 fi
 
 if [ "${_SSDF_WS_ID}" = "${_SSDF_WS_FOCUSED}" ]; then
-  sketchybar --set $NAME \
-    label.color="${_SSDF_CM_MAUVE}" \
-    background.color="${_SSDF_CM_SURFACE_2}"
+  sketchybar --animate tanh 5 --set $NAME icon="" icon.color="${_SSDF_CM_RED}"
 else
-  sketchybar --set $NAME background.drawing=off \
-    label.color="${_SSDF_CM_SUBTEXT_0}" \
-    background.color="${_SSDF_CM_SURFACE_0}"
+  sketchybar --animate tanh 5 --set $NAME icon="$_SSDF_WS_ID" background.drawing=off icon.color="${_SSDF_CM_SUBTEXT_0}"
 fi

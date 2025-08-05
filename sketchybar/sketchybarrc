@@ -17,10 +17,11 @@ sketchybar --hotload on
 
 barconf=(
   position=top
-  height=35
+  height=40
   blur_radius=40
-  display=all
-  color="${_SSDF_CM_MANTLE}"
+  display=main
+  y_offset=10
+  color="${TRANSPARENT}"
   sticky="on"
 )
 
@@ -44,8 +45,18 @@ sketchybar --default "${default[@]}"
 ### ────────────────────────────────────────────────────────────────────────────
 ### Items
 ### ────────────────────────────────────────────────────────────────────────────
-source "$CONFIG_DIR/items/hostname.sh"
+
+### ---------------------------------------------------------------------------
+### Left Items
+### ---------------------------------------------------------------------------
 source "$EVENTS_DIR/aerospace.sh"
-source "$CONFIG_DIR/items/datetime.sh"
+
+### ---------------------------------------------------------------------------
+### Right Items
+### ---------------------------------------------------------------------------
+source "$CONFIG_DIR/items/time.sh"
+source "$CONFIG_DIR/items/date.sh"
 source "${CONFIG_DIR}/items/battery.sh"
+source "${CONFIG_DIR}/items/cpu.sh"
+
 sketchybar --update
