@@ -16,5 +16,5 @@ fi
 if [ "${_SSDF_WS_ID}" = "${_SSDF_WS_FOCUSED}" ]; then
   sketchybar --animate tanh 5 --set $NAME icon="" icon.color="${_SSDF_CM_RED}"
 else
-  sketchybar --animate tanh 5 --set $NAME icon="$_SSDF_WS_ID" background.drawing=off icon.color="${_SSDF_CM_SUBTEXT_0}"
+  sketchybar --animate tanh 5 --set $NAME icon="$_SSDF_WS_ID" background.drawing=off icon.color="${_SSDF_CM_SUBTEXT_1}"
 fi

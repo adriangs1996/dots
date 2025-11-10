@@ -35,25 +35,23 @@ _ssdf_ws_icon() {
   esac
 }
 
-for _SSDF_WS_ID in $(aerospace list-workspaces --all); do
+for _SSDF_WS_ID in $(aerospace list-workspaces --monitor focused); do
   _SSDF_WS_ICON=$(_ssdf_ws_icon "${_SSDF_WS_ID}")
 
   sketchybar --add item "workspace.${_SSDF_WS_ID}" left
   sketchybar --subscribe "workspace.${_SSDF_WS_ID}" aerospace_workspace_change
   sketchybar --set "workspace.${_SSDF_WS_ID}" \
     label.drawing=off \
-    icon.padding_left=20 \
-    icon.padding_right=20 \
-    background.padding_left=-5 \
-    background.padding_right=-5 \
+    icon.padding_left=10 \
+    icon.padding_right=10 \
     icon="${_SSDF_WS_ID}" \
     script="${CONFIG_DIR}/plugins/workspaces.sh ${_SSDF_WS_ID}"
 done
 
 sketchybar --add bracket spaces '/workspace.*/' \
   --set spaces background.border_width=2 \
-  background.border_color="${_SSDF_CM_BLUE}" \
-  background.corner_radius=15 \
+  background.border_color="${_SSDF_CM_SURFACE_2}" \
+  background.corner_radius=8 \
   background.color="${_SSDF_CM_MANTLE}" \
   background.height=40 \
   background.drawing=on
