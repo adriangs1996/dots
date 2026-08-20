@@ -1,10 +1,12 @@
 #!/bin/bash
 export PLUGIN_DIR="$HOME/.config/sketchybar/plugins"
-export OX_BG="0xff24202c"
-export OX_FG="0xfff4cde9"
-export OX_DIM="0xff6f5a71"
-export OX_MG="0xffad7fa8"
-export OX_ORG="0xfff99286"
+export OX_BG="0xff171717"
+export OX_FG="0xffd4d4d4"
+export OX_DIM="0xff636363"
+export OX_MG="0xffe290f0"
+export OX_ORG="0xffffba82"
+export OX_BLUE="0xff69b1ff"
+export OX_CYAN="0xff68cdf2"
 export SPACE_ICONS=("􀊴" "􀌃" "􀨁" "􀢅" "􀰬" "􀧶" "􁸅" "􀟆" "􁷯")
 
  sb_separator() {
@@ -28,7 +30,7 @@ sb_vertical_time() {
 		update_freq=1 \
 		script="sketchybar --set \$NAME label=\"\$(date '+%M')\"" \
 		icon.drawing=off \
-		label.color="0xff89DCEB" \
+		label.color="$OX_CYAN" \
 		label.font="Hack Nerd Font:Bold:22.0" \
 		padding_right=8 \
 		padding_left=2 \
@@ -47,7 +49,7 @@ sb_vertical_time() {
 		script="sketchybar --set \$NAME label=\"\$(date '+%H')\"" \
 		icon.drawing=off \
 		label.font="Hack Nerd Font:Bold:22.0" \
-		label.color="0xff89DCEB" \
+		label.color="$OX_CYAN" \
 		padding_right=2 \
 		padding_left=2 \
 		background.drawing=off
@@ -56,9 +58,9 @@ sb_vertical_time() {
 		--set clock.icon \
 		icon="" \
 		icon.font="Hack Nerd Font:Bold:30.0" \
-		icon.color="0xffCBA6F7" \
+		icon.color="$OX_MG" \
 		padding_right=8 \
 		padding_left=8 \
 		label.drawing=off
-		# icon.color="0xff89DCEB" 
+		# icon.color="$OX_CYAN" 
 }

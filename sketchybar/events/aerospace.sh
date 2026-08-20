@@ -1,57 +1,40 @@
-# WORKSPACES=$(aerospace list-workspaces --monitor focused)
-# for space_id in $(aerospace list-workspaces --monitor focused); do
-#   space=(
-#     icon="󰊠"
-#     space="$space_id"
-#     display="$(((monitor % 2) + 1))"
-#     icon.padding_left=7
-#     icon.padding_right=7
-#     background.color=0x9b9B9B9B
-#     icon.color=0xff9ccfd8
-#     background.corner_radius=5
-#     background.height=25
-#     background.drawing=off
-#     label.drawing=off
-#     script="$PLUGIN_DIR/space.sh $space_id"
-#     click_script="aerospace workspace $space_id"
-#   )
-#   sketchybar --add space space."$space_id" left \
-#     --subscribe space."$space_id" aerospace_workspace_change \
-#     --set space."$space_id" "${space[@]}"
-# done
+#!/usr/bin/env bash
+
+source "${CONFIG_DIR}/theme/current.sh"
 
 sketchybar --add event aerospace_workspace_change
 
-_ssdf_ws_icon() {
-  case "$1" in
-  1) printf "" ;; # Terminal
-  2) printf "" ;; # IDE
-  3) printf "" ;; # IDE
-  4) printf "" ;; # Testing
-  5) printf "󰺷" ;; # Browser
-  6) printf "" ;; # Communication
-  7) printf "" ;; # Music
-  *) printf "" ;;
-  esac
-}
+# Define colors for workspace dots
+WORKSPACE_COLORS=(
+  "${_SSDF_WS_ORANGE}" # Workspace 1
+  "${_SSDF_WS_GREEN}"  # Workspace 2
+  "${_SSDF_WS_CYAN}"   # Workspace 3
+  "${_SSDF_WS_PURPLE}" # Workspace 4
+  "${_SSDF_WS_ORANGE}" # Workspace 5
+  "${_SSDF_WS_GREEN}"  # Workspace 6
+  "${_SSDF_WS_CYAN}"   # Workspace 7
+)
 
+# Get workspace count
+_SSDF_WS_INDEX=0
 for _SSDF_WS_ID in $(aerospace list-workspaces --monitor focused); do
-  _SSDF_WS_ICON=$(_ssdf_ws_icon "${_SSDF_WS_ID}")
+  # Get color for this workspace (cycle through colors)
+  COLOR_INDEX=$((_SSDF_WS_INDEX % ${#WORKSPACE_COLORS[@]}))
+  WS_COLOR="${WORKSPACE_COLORS[$COLOR_INDEX]}"
 
-  sketchybar --add item "workspace.${_SSDF_WS_ID}" left
-  sketchybar --subscribe "workspace.${_SSDF_WS_ID}" aerospace_workspace_change
+  sketchybar --add item "workspace.${_SSDF_WS_ID}" center
+  sketchybar --subscribe "workspace.${_SSDF_WS_ID}" aerospace_workspace_change front_app_switched
   sketchybar --set "workspace.${_SSDF_WS_ID}" \
     label.drawing=off \
-    icon.padding_left=10 \
-    icon.padding_right=10 \
-    icon="${_SSDF_WS_ID}" \
-    script="${CONFIG_DIR}/plugins/workspaces.sh ${_SSDF_WS_ID}"
-done
+    icon.padding_left=20 \
+    icon.padding_right=20 \
+    icon="" \
+    icon.color="${_SSDF_CM_SUBTEXT_0}" \
+    icon.background.drawing=off \
+    icon.background.image.scale=0.7 \
+    background.drawing=off \
+    click_script="aerospace workspace ${_SSDF_WS_ID}" \
+    script="${CONFIG_DIR}/plugins/workspaces.sh ${_SSDF_WS_ID} ${WS_COLOR}"
 
-sketchybar --add bracket spaces '/workspace.*/' \
-  --set spaces background.border_width=2 \
-  background.border_color="${_SSDF_CM_SURFACE_2}" \
-  background.corner_radius=8 \
-  background.color="${_SSDF_CM_MANTLE}" \
-  background.height=40 \
-  background.drawing=on
+  ((_SSDF_WS_INDEX++))
+done

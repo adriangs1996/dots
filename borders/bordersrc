@@ -1,11 +1,11 @@
-#!/bin/bash
+#!/usr/bin/env bash
 
 options=(
   style=round
   width=6.0
   hidpi=on
-  active_color=0xff957FB8
-  inactive_color=0xff414550
+  active_color=0xffffc799
+  inactive_color=0xff282828
 )
 
 borders "${options[@]}"

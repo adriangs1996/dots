@@ -1,15 +1,14 @@
 #!/usr/bin/env bash
 
-COLOR="${_SSDF_CM_TEAL}"
-
-sketchybar --add item calendar-sep right \
-  --set calendar-sep \
-  icon.font="JetBrainsMono Nerd Font:Normal:40.0" \
-  icon="/" \
-  icon.color="$COLOR"
+source "${CONFIG_DIR}/theme/current.sh"
 
 sketchybar --add item calendar right \
-  --set calendar update_freq=15 \
-  icon.color="$COLOR" \
-  label.color="$COLOR" \
+  --set calendar \
+  update_freq=60 \
+  icon="" \
+  icon.color="${_SSDF_CM_MAUVE}" \
+  icon.padding_left=8 \
+  icon.padding_right=4 \
+  label.color="${_SSDF_CM_SUBTEXT_1}" \
+  label.padding_right=8 \
   script="$CONFIG_DIR/plugins/date.sh"

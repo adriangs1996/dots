@@ -1,79 +1,64 @@
 #!/usr/bin/env bash
-# ──────────────────────────────────────────────────────────────────────────────
-# 🖼️ SketchyBar: homemade Catppuccin Mocha theme
-# ──────────────────────────────────────────────────────────────────────────────
+# Catppuccin Mocha Theme for SketchyBar
 
-## ─────────────────────────────────────────────────────────────────────────────
-## We try to stick to the following Styling Convention for Catppuccin:
-## * bar background:
-##     * foreground: subtext 1
-##     * background: mantle
-## * primary module (eg current session / window):
-##     * foreground: mauve
-##     * background: surface 2
-## * secondary module (eg last window):
-##     * foreground: blue
-##     * background: surface 1
-## * tertiary module (eg other windows):
-##     * foreground: subtext 0
-##     * background: surface 0
-## ────────────────────────────────────────────────────────────────────────────
+# ACCENT COLORS (Catppuccin Mocha palette)
+export _SSDF_CM_ROSEWATER=0xfff5e0dc
+export _SSDF_CM_FLAMINGO=0xfff2cdcd
+export _SSDF_CM_PINK=0xfff5c2e7
+export _SSDF_CM_MAUVE=0xffcba6f7
+export _SSDF_CM_RED=0xfff38ba8
+export _SSDF_CM_MAROON=0xffeba0ac
+export _SSDF_CM_PEACH=0xfffab387
+export _SSDF_CM_YELLOW=0xfff9e2af
+export _SSDF_CM_GREEN=$_SSDF_CM_PEACH
+export _SSDF_CM_TEAL=0xff94e2d5
+export _SSDF_CM_SKY=0xff89dceb
+export _SSDF_CM_SAPPHIRE=0xff74c7ec
+export _SSDF_CM_BLUE=$_SSDF_CM_PEACH
+export _SSDF_CM_LAVENDER=0xffb4befe
 
-# MOCHA
-# export _SSDF_CM_MAUVE=0xffc099ff
-# export _SSDF_CM_RED=0xffff757f
-# export _SSDF_CM_YELLOW=0xffffc777
-# export _SSDF_CM_GREEN=0xffc3e88d
-# export _SSDF_CM_TEAL=0xff94e2d5
-# export _SSDF_CM_BLUE=0xff65bcff
-# export _SSDF_CM_SUBTEXT_1=0xffbac2de
-# export _SSDF_CM_SUBTEXT_0=0xffa6adc8
-# export _SSDF_CM_SURFACE_2=0xff585b70
-# export _SSDF_CM_SURFACE_1=0xff45475a
-# export _SSDF_CM_SURFACE_0=0xff313244
-# export _SSDF_CM_MANTLE=0xff181825
-#
+# LEGACY ALIASES (backwards compatibility)
+export _SSDF_CM_PURPLE=$_SSDF_CM_MAUVE
+export _SSDF_CM_VIOLET=$_SSDF_CM_MAUVE
+export _SSDF_CM_MAGENTA=$_SSDF_CM_PINK
+export _SSDF_CM_CYAN=$_SSDF_CM_SKY
+export _SSDF_CM_ORANGE=$_SSDF_CM_PEACH
+export _SSDF_CM_CORAL=$_SSDF_CM_RED
+export _SSDF_CM_ROSE=$_SSDF_CM_ROSEWATER
+export _SSDF_CM_FROST=$_SSDF_CM_SAPPHIRE
+export _SSDF_CM_MINT=$_SSDF_CM_GREEN
+export _SSDF_CM_SAGE=$_SSDF_CM_GREEN
+export _SSDF_CM_AQUA=$_SSDF_CM_TEAL
+export _SSDF_CM_SEAFOAM=$_SSDF_CM_TEAL
+export _SSDF_CM_GOLD=$_SSDF_CM_YELLOW
+export _SSDF_CM_AMBER=$_SSDF_CM_YELLOW
 
-# NORD
-# export _SSDF_CM_MAUVE=0xffb48ead
-# export _SSDF_CM_RED=0xffbf616a
-# export _SSDF_CM_YELLOW=0xffebcb8b
-# export _SSDF_CM_GREEN=0xffa3be8c
-# export _SSDF_CM_TEAL=0xff8fbcbb
-# export _SSDF_CM_BLUE=0xff5e81ac
-# export _SSDF_CM_SUBTEXT_1=0xffe5e9f0
-# export _SSDF_CM_SUBTEXT_0=0xffa6adc8
-# export _SSDF_CM_SURFACE_2=0xff585b70
-# export _SSDF_CM_SURFACE_1=0xff45475a
-# export _SSDF_CM_SURFACE_0=0xff313244
-# export _SSDF_CM_MANTLE=0xaa2e3440
+# FOREGROUND COLORS
+export _SSDF_CM_SUBTEXT_1=0xffcdd6f4
+export _SSDF_CM_SUBTEXT_0=0xffbac2de
+export _SSDF_CM_OVERLAY_1=0xff7f849c
+export _SSDF_CM_OVERLAY_0=0xff6c7086
+export _SSDF_CM_SURFACE_2=0xff585b70
+export _SSDF_CM_SURFACE_1=0xff45475a
+export _SSDF_CM_SURFACE_0=0xff313244
 
-# MACCHIATO
-# export _SSDF_CM_MAUVE=0xffc6a0f6
-# export _SSDF_CM_RED=0xfff38ba8
-# export _SSDF_CM_YELLOW=0xffeed49f
-# export _SSDF_CM_GREEN=0xffa6da95
-# export _SSDF_CM_TEAL=0xff8bd5ca
-# export _SSDF_CM_BLUE=0xff8aadf4
-# export _SSDF_CM_SUBTEXT_1=0xffb8c0e0
-# export _SSDF_CM_SUBTEXT_0=0xffa5adcb
-# export _SSDF_CM_SURFACE_2=0xff5b6078
-# export _SSDF_CM_SURFACE_1=0xff494d64
-# export _SSDF_CM_SURFACE_0=0xff363a4f
-# export _SSDF_CM_MANTLE=0xff1e2030
-# export TRANSPARENT=0x00000000
+# BACKGROUND COLORS
+export _SSDF_CM_MANTLE=0xff181825
+export _SSDF_CM_MANTLE_LIGHT=0xff1e1e2e
+export _SSDF_CM_MANTLE_LIGHTER=0xff313244
 
-# Kanagawa
-export _SSDF_CM_MAUVE=0xff957FB8
-export _SSDF_CM_RED=0xffE46876
-export _SSDF_CM_YELLOW=0xffc4b28a
-export _SSDF_CM_GREEN=0xff98BB6C
-export _SSDF_CM_TEAL=0xff6A9589
-export _SSDF_CM_BLUE=0xff7E9CD8
-export _SSDF_CM_SUBTEXT_1=0xffDCD7BA
-export _SSDF_CM_SUBTEXT_0=0xffa5adcb
-export _SSDF_CM_SURFACE_2=0xff957FB8
-export _SSDF_CM_SURFACE_1=0xff494d64
-export _SSDF_CM_SURFACE_0=0xff363a4f
-export _SSDF_CM_MANTLE=0xff1F1F28
+# WORKSPACE DOT COLORS
+export _SSDF_WS_BLUE=$_SSDF_CM_PEACH
+export _SSDF_WS_CYAN=0xff89dceb
+export _SSDF_WS_MAUVE=0xffcba6f7
+export _SSDF_WS_GREEN=$_SSDF_CM_PEACH
+
+# Legacy workspace aliases
+export _SSDF_WS_TEAL=$_SSDF_WS_CYAN
+export _SSDF_WS_PURPLE=$_SSDF_WS_MAUVE
+export _SSDF_WS_MAGENTA=$_SSDF_WS_MAUVE
+export _SSDF_WS_ORANGE=$_SSDF_CM_PEACH
+export _SSDF_WS_ROSE=$_SSDF_CM_RED
+
+# UTILITY
 export TRANSPARENT=0x00000000

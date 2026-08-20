@@ -1,0 +1,27 @@
+[delta]
+	# Vesper theme for delta (used by diffnav)
+	# Source palette: https://github.com/raunofreiberg/vesper
+	syntax-theme = Vesper
+	dark = true
+	line-numbers = true
+
+	# added / removed line backgrounds (subtle warm-red / green over #101010)
+	minus-style = syntax "#2d1b1a"
+	minus-emph-style = syntax "#4d2a26"
+	plus-style = syntax "#16241d"
+	plus-emph-style = syntax "#22402f"
+	zero-style = syntax
+
+	# gutter line numbers
+	line-numbers-minus-style = "#f5a191"
+	line-numbers-plus-style = "#90b99f"
+	line-numbers-zero-style = "#505050"
+	line-numbers-left-style = "#343434"
+	line-numbers-right-style = "#343434"
+
+	# hunk + file headers use the vesper orange accent
+	hunk-header-style = "#ffc799" bold
+	hunk-header-decoration-style = "#342b25" box
+	hunk-header-line-number-style = "#ffc799"
+	file-style = "#ffc799" bold
+	file-decoration-style = "#7e7e7e" ul

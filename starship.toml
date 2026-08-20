@@ -1,284 +1,287 @@
+# ──────────────────────────────────────────────────────────────────────────────
+#  VESPER · powerline prompt
+#  Based on raunofreiberg/vesper — peach & mint on near-black.
+#
+#  DESIGN PHILOSOPHY:
+#  - A compact Powerline bar for path, branch and repository state.
+#  - The command starts on a clean second line.
+#  - Exit code and duration stay on the right, visible but unobtrusive.
+#  - One warm accent (peach). Mint for good news. Red only when it hurts.
+#
+#  REQUIRES: Nerd Font v3.0+
+# ──────────────────────────────────────────────────────────────────────────────
+
 "$schema" = 'https://starship.rs/config-schema.json'
 
-format = """
-[](red)\
-$os\
-[](bg:peach fg:red)\
+add_newline = true
+palette = "vesper"
+
+format = """\
+[](blue0)\
 $directory\
-[](bg:yellow fg:peach)\
+[](fg:blue0 bg:bg_highlight)\
 $git_branch\
 $git_status\
-[](fg:yellow bg:green)\
-$c\
-$rust\
-$golang\
-$nodejs\
-$php\
-$java\
-$kotlin\
-$haskell\
-$python\
-[](fg:green bg:sapphire)\
-$conda\
-[](fg:sapphire bg:lavender)\
-$time\
-[ ](fg:lavender)\
-$cmd_duration\
-$line_break\
+$git_state\
+$git_commit\
+$jobs\
+[](fg:bg_highlight)
 $character"""
 
-palette = 'catppuccin_mocha'
+right_format = "$status$cmd_duration$git_metrics"
 
-[os]
-disabled = false
-style = "bg:red fg:crust"
+continuation_prompt = "[](dark5) "
 
-[os.symbols]
-Windows = ""
-Ubuntu = "󰕈"
-SUSE = ""
-Raspbian = "󰐿"
-Mint = "󰣭"
-Macos = "󰀵"
-Manjaro = ""
-Linux = "󰌽"
-Gentoo = "󰣨"
-Fedora = "󰣛"
-Alpine = ""
-Amazon = ""
-Android = ""
-Arch = "󰣇"
-Artix = "󰣇"
-CentOS = ""
-Debian = "󰣚"
-Redhat = "󱄛"
-RedHatEnterprise = "󱄛"
+[palettes.vesper]
+# ── Background Layers ──
+bg = "#101010"
+bg_dark = "#0d0d0d"
+bg_highlight = "#232323"
+fg_gutter = "#282828"
+terminal_black = "#282828"
 
-[username]
-show_always = true
-style_user = "bg:red fg:crust"
-style_root = "bg:red fg:crust"
-format = '[ $user]($style)'
+# ── Foreground Hierarchy ──
+fg = "#ffffff"
+fg_dark = "#a0a0a0"
+comment = "#8b8b8b"
+dark5 = "#505050"
+dark3 = "#343434"
 
-[directory]
-style = "bg:peach fg:crust"
-format = "[ $path ]($style)"
-truncation_length = 3
-truncation_symbol = "…/"
+# ── Primary Accent (Peach) ──
+blue = "#ffc799"
+blue0 = "#342b25"
+blue1 = "#ffc799"
 
-[directory.substitutions]
-"Documents" = "󰈙 "
-"Downloads" = " "
-"Music" = "󰝚 "
-"Pictures" = " "
-"Developer" = "󰲋 "
+# ── Cyan ──
+cyan = "#99ffe4"
+blue5 = "#b9aeda"
 
-[git_branch]
-symbol = ""
-style = "bg:yellow"
-format = '[[ $symbol $branch ](fg:crust bg:yellow)]($style)'
+# ── Magenta / Purple ──
+magenta = "#aca1cf"
+purple = "#aca1cf"
 
-[git_status]
-style = "bg:yellow"
-format = '[[($all_status$ahead_behind )](fg:crust bg:yellow)]($style)'
+# ── Green ──
+green = "#99ffe4"
+green1 = "#90b99f"
+teal = "#90b99f"
 
-[nodejs]
-symbol = ""
-style = "bg:green"
-format = '[[ $symbol( $version) ](fg:crust bg:green)]($style)'
-
-[c]
-symbol = " "
-style = "bg:green"
-format = '[[ $symbol( $version) ](fg:crust bg:green)]($style)'
-
-[rust]
-symbol = ""
-style = "bg:green"
-format = '[[ $symbol( $version) ](fg:crust bg:green)]($style)'
-
-[golang]
-symbol = ""
-style = "bg:green"
-format = '[[ $symbol( $version) ](fg:crust bg:green)]($style)'
-
-[php]
-symbol = ""
-style = "bg:green"
-format = '[[ $symbol( $version) ](fg:crust bg:green)]($style)'
-
-[java]
-symbol = " "
-style = "bg:green"
-format = '[[ $symbol( $version) ](fg:crust bg:green)]($style)'
-
-[kotlin]
-symbol = ""
-style = "bg:green"
-format = '[[ $symbol( $version) ](fg:crust bg:green)]($style)'
-
-[haskell]
-symbol = ""
-style = "bg:green"
-format = '[[ $symbol( $version) ](fg:crust bg:green)]($style)'
-
-[python]
-symbol = ""
-style = "bg:green"
-format = '[[ $symbol( $version)(\(#$virtualenv\)) ](fg:crust bg:green)]($style)'
-
-[docker_context]
-symbol = ""
-style = "bg:sapphire"
-format = '[[ $symbol( $context) ](fg:crust bg:sapphire)]($style)'
-
-[conda]
-symbol = "  "
-style = "fg:crust bg:sapphire"
-format = '[$symbol$environment ]($style)'
-ignore_base = false
-
-[time]
-disabled = false
-time_format = "%R"
-style = "bg:lavender"
-format = '[[  $time ](fg:crust bg:lavender)]($style)'
+# ── Warm Colors ──
+orange = "#ffc799"
+yellow = "#e6b99d"
+red = "#ff8080"
+red1 = "#f5a191"
 
 [line_break]
 disabled = true
 
+# ──────────────────────────────────────────────────────────────────────────────
+# CORE INTERFACE
+# ──────────────────────────────────────────────────────────────────────────────
+
 [character]
+format = "$symbol "
+success_symbol = "[❯](bold blue)"
+error_symbol = "[❯](bold red)"
+vimcmd_symbol = "[❮](bold cyan)"
+vimcmd_replace_one_symbol = "[❮](bold orange)"
+vimcmd_replace_symbol = "[❮](bold orange)"
+vimcmd_visual_symbol = "[❮](bold magenta)"
+
+[username]
+disabled = true
+
+[hostname]
+disabled = true
+
+[directory]
+format = "[ $read_only$path ](bold blue bg:blue0)"
+repo_root_format = "[ $read_only](bg:blue0)[$before_root_path](dark5 bg:blue0)[$repo_root](bold blue bg:blue0)[$path](fg_dark bg:blue0)[ ](bg:blue0)"
+style = "bold blue"
+repo_root_style = "bold blue"
+before_repo_root_style = "dark5"
+read_only = "󰌾 "
+read_only_style = "red"
+truncation_length = 4
+truncate_to_repo = false
+truncation_symbol = "…/"
+home_symbol = "~"
+use_os_path_sep = true
+
+[directory.substitutions]
+
+# ──────────────────────────────────────────────────────────────────────────────
+# VERSION CONTROL
+# ──────────────────────────────────────────────────────────────────────────────
+
+[git_branch]
+format = "[ $branch(:$remote_branch) ](comment bg:bg_highlight)"
+symbol = ""
+style = "comment"
+truncation_length = 24
+truncation_symbol = "…"
+only_attached = false
+
+[git_status]
+format = '([$all_status$ahead_behind ]($style))'
+style = "yellow bg:bg_highlight"
+conflicted = "[×](red bg:bg_highlight)"
+ahead = "[⇡${count}](cyan bg:bg_highlight)"
+behind = "[⇣${count}](magenta bg:bg_highlight)"
+diverged = "[⇡${ahead_count}⇣${behind_count}](magenta bg:bg_highlight)"
+up_to_date = ""
+untracked = "?"
+stashed = "[≡](dark5 bg:bg_highlight)"
+modified = "!"
+staged = "[+](cyan bg:bg_highlight)"
+renamed = "»"
+deleted = "[✘](red bg:bg_highlight)"
+
+[git_state]
+format = '[ $state ($progress_current/$progress_total) ](bold yellow bg:bg_highlight)'
+style = "bold yellow"
+rebase = "rebasing"
+merge = "merging"
+revert = "reverting"
+cherry_pick = "cherry-picking"
+bisect = "bisecting"
+am = "am"
+am_or_rebase = "am/rebase"
+
+[git_commit]
+format = '[ $hash$tag ](comment bg:bg_highlight)'
+style = "comment"
+commit_hash_length = 7
+tag_symbol = " 󰓹 "
+only_detached = true
+tag_disabled = false
+
+[git_metrics]
+format = '([](fg:bg_highlight)[ +$added ]($added_style))([](fg:bg_highlight)[ -$deleted ]($deleted_style))'
+added_style = "teal bg:bg_highlight"
+deleted_style = "red1 bg:bg_highlight"
 disabled = false
-success_symbol = '[❯](bold fg:green)'
-error_symbol = '[❯](bold fg:red)'
-vimcmd_symbol = '[❮](bold fg:green)'
-vimcmd_replace_one_symbol = '[❮](bold fg:lavender)'
-vimcmd_replace_symbol = '[❮](bold fg:lavender)'
-vimcmd_visual_symbol = '[❮](bold fg:yellow)'
+only_nonzero_diffs = true
+
+# ──────────────────────────────────────────────────────────────────────────────
+# UTILITIES (right side)
+# ──────────────────────────────────────────────────────────────────────────────
 
 [cmd_duration]
-show_milliseconds = true
-format = " in $duration "
-style = "bg:lavender"
+format = "[](fg:bg_highlight)[ $duration ](dark5 bg:bg_highlight)"
+style = "dark5 bg:bg_highlight"
+min_time = 2_000
+show_milliseconds = false
+
+[status]
+format = '[](fg:bg_highlight)[ ✘ $status ](red bg:bg_highlight)'
+symbol = ""
+success_symbol = ""
+not_executable_symbol = "󰂭"
+not_found_symbol = "󰍉"
+sigint_symbol = "󰂭"
+signal_symbol = "󱐋"
+style = "red"
+map_symbol = false
+recognize_signal_code = true
 disabled = false
-show_notifications = true
-min_time_to_notify = 45000
 
-[palettes.catppuccin_mocha]
-rosewater = "#f5e0dc"
-flamingo = "#f2cdcd"
-pink = "#f5c2e7"
-mauve = "#cba6f7"
-# red = "#f38ba8"
-red = "#E46876"
-maroon = "#eba0ac"
-# peach = "#fab387"
-peach = "#FFA066"
-# yellow = "#f9e2af"
-yellow = "#E6C384"
-# green = "#a6e3a1"
-green = "#98BB6C"
-teal = "#94e2d5"
-# sky = "#89dceb"
-sky = "#7AA89F"
-# sapphire = "#74c7ec"
-sapphire = "#6A9589"
-blue = "#89b4fa"
-# lavender = "#b4befe"
-lavender = "#957FB8"
-text = "#cdd6f4"
-subtext1 = "#bac2de"
-subtext0 = "#a6adc8"
-overlay2 = "#9399b2"
-overlay1 = "#7f849c"
-overlay0 = "#6c7086"
-surface2 = "#585b70"
-surface1 = "#45475a"
-surface0 = "#313244"
-base = "#1e1e2e"
-mantle = "#181825"
-crust = "#11111b"
+[jobs]
+format = "[ 󰜎 $number ](magenta bg:bg_highlight)"
+symbol = ""
+style = "magenta"
+number_threshold = 1
+symbol_threshold = 1
 
-[palettes.catppuccin_frappe]
-rosewater = "#f2d5cf"
-flamingo = "#eebebe"
-pink = "#f4b8e4"
-mauve = "#ca9ee6"
-red = "#e78284"
-maroon = "#ea999c"
-peach = "#ef9f76"
-yellow = "#e5c890"
-green = "#a6d189"
-teal = "#81c8be"
-sky = "#99d1db"
-sapphire = "#85c1dc"
-blue = "#8caaee"
-lavender = "#babbf1"
-text = "#c6d0f5"
-subtext1 = "#b5bfe2"
-subtext0 = "#a5adce"
-overlay2 = "#949cbb"
-overlay1 = "#838ba7"
-overlay0 = "#737994"
-surface2 = "#626880"
-surface1 = "#51576d"
-surface0 = "#414559"
-base = "#303446"
-mantle = "#292c3c"
-crust = "#232634"
+[fill]
+disabled = true
 
-[palettes.catppuccin_latte]
-rosewater = "#dc8a78"
-flamingo = "#dd7878"
-pink = "#ea76cb"
-mauve = "#8839ef"
-red = "#d20f39"
-maroon = "#e64553"
-peach = "#fe640b"
-yellow = "#df8e1d"
-green = "#40a02b"
-teal = "#179299"
-sky = "#04a5e5"
-sapphire = "#209fb5"
-blue = "#1e66f5"
-lavender = "#7287fd"
-text = "#4c4f69"
-subtext1 = "#5c5f77"
-subtext0 = "#6c6f85"
-overlay2 = "#7c7f93"
-overlay1 = "#8c8fa1"
-overlay0 = "#9ca0b0"
-surface2 = "#acb0be"
-surface1 = "#bcc0cc"
-surface0 = "#ccd0da"
-base = "#eff1f5"
-mantle = "#e6e9ef"
-crust = "#dce0e8"
+# ──────────────────────────────────────────────────────────────────────────────
+# DISABLED MODULES
+# ──────────────────────────────────────────────────────────────────────────────
 
-[palettes.catppuccin_macchiato]
-rosewater = "#f4dbd6"
-flamingo = "#f0c6c6"
-pink = "#f5bde6"
-mauve = "#c6a0f6"
-red = "#ed8796"
-maroon = "#ee99a0"
-peach = "#f5a97f"
-yellow = "#eed49f"
-green = "#a6da95"
-teal = "#8bd5ca"
-sky = "#91d7e3"
-sapphire = "#7dc4e4"
-blue = "#8aadf4"
-lavender = "#b7bdf8"
-text = "#cad3f5"
-subtext1 = "#b8c0e0"
-subtext0 = "#a5adcb"
-overlay2 = "#939ab7"
-overlay1 = "#8087a2"
-overlay0 = "#6e738d"
-surface2 = "#5b6078"
-surface1 = "#494d64"
-surface0 = "#363a4f"
-base = "#24273a"
-mantle = "#1e2030"
-crust = "#181926"
+[aws]
+disabled = true
+
+[gcloud]
+disabled = true
+
+[azure]
+disabled = true
+
+[kubernetes]
+disabled = true
+
+[docker_context]
+disabled = true
+
+[terraform]
+disabled = true
+
+[nix_shell]
+disabled = true
+
+[conda]
+disabled = true
+
+[package]
+disabled = true
+
+[os]
+disabled = true
+
+[battery]
+disabled = true
+
+[memory_usage]
+disabled = true
+
+[shlvl]
+disabled = true
+
+[sudo]
+disabled = true
+
+[container]
+disabled = true
+
+[time]
+disabled = true
+
+[nodejs]
+disabled = true
+
+[bun]
+disabled = true
+
+[python]
+disabled = true
+
+[rust]
+disabled = true
+
+[golang]
+disabled = true
+
+[ruby]
+disabled = true
+
+[java]
+disabled = true
+
+[kotlin]
+disabled = true
+
+[swift]
+disabled = true
+
+[elixir]
+disabled = true
+
+[lua]
+disabled = true
+
+[php]
+disabled = true
+
+[c]
+disabled = true

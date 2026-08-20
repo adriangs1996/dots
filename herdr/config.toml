@@ -1,0 +1,220 @@
+onboarding = false
+# herdr config — keybindings idénticos a tmux (~/.tmux.conf, prefix ctrl+s)
+# Referencia: https://herdr.dev/docs/configuration/#keybindings
+# Recargar en caliente: herdr server reload-config
+
+[keys]
+# tmux: set -g prefix C-s
+prefix = "ctrl+s"
+
+# --- Panes: navegación vim (tmux: bind h/j/k/l select-pane) -----------------
+# ctrl+h/j/k/l directos los maneja el plugin vim-herdr-navigation (al final de
+# este archivo), que es vim-aware como vim-tmux-navigator: dentro de vim mueve
+# splits de vim, fuera mueve panes de herdr.
+focus_pane_left = "prefix+h"
+focus_pane_down = "prefix+j"
+focus_pane_up = "prefix+k"
+focus_pane_right = "prefix+l"
+
+# --- Splits (tmux: s y % = split -h → derecha; t y " = split -v → abajo) ----
+# En herdr "vertical" = lado a lado, "horizontal" = apilado.
+split_vertical = ["prefix+s", "prefix+percent"]
+split_horizontal = ["prefix+t", "prefix+double_quote"]
+
+# prefix+s era Settings en herdr; lo movemos para respetar tu split.
+settings = "prefix+shift+s"
+
+# --- Windows → Tabs ----------------------------------------------------------
+# tmux: c y n = new-window (heredando cwd)
+new_tab = ["prefix+c", "prefix+n"]
+# tmux: r = rename-window (y el default , de tmux)
+rename_tab = ["prefix+r", "prefix+comma"]
+# tmux default: & = kill-window
+close_tab = ["prefix+ampersand", "prefix+shift+x"]
+# tmux: M-1..9 salta a la window N sin prefix; también prefix+1..9
+switch_tab = ["prefix+1..9", "alt+1..9"]
+# En tu tmux, n y p no eran next/prev window (n = new-window, p = picker):
+next_tab = ""
+previous_tab = ""
+
+# --- Zoom / resize -----------------------------------------------------------
+# tmux: f = resize-pane -Z (y el default z)
+zoom = ["prefix+z", "prefix+f"]
+# tmux: prefix C-h/C-j/C-k/C-r redimensionaban; aquí cualquiera entra en modo
+# resize (luego h/j/k/l ajustan, esc/enter sale). prefix+r quedó para rename.
+resize_mode = [
+  "prefix+ctrl+r",
+  "prefix+ctrl+h",
+  "prefix+ctrl+j",
+  "prefix+ctrl+k",
+]
+
+# --- Sessions → Workspaces ---------------------------------------------------
+# tmux: w = list-sessions, p = sessionx (picker de sesiones)
+workspace_picker = ["prefix+w", "prefix+p"]
+# tmux default: d = detach (y el default q de herdr)
+detach = ["prefix+d", "prefix+q"]
+
+# --- Otros equivalentes tmux -------------------------------------------------
+# tmux default: o = siguiente pane
+cycle_pane_next = ["prefix+o", "prefix+tab"]
+# prefix+o era "ir a la notificación" en herdr; lo movemos
+open_notification_target = "prefix+shift+o"
+
+# Ya idénticos por defecto (no hace falta tocarlos):
+#   close_pane = prefix+x   copy_mode = prefix+[ (vi: v selecciona, y copia)
+#   toggle_sidebar = prefix+b   goto = prefix+g
+#   switch_workspace = prefix+shift+1..9  (ctrl+1..9 no llega por terminal)
+
+# --- herdr-splits: ctrl+h/j/k/l navegación y alt+h/j/k/l resize, vim-aware --
+# ~/.config/herdr/install-local.sh links the local development checkout.
+# Si el pane corre nvim reenvía la tecla (nvim mueve sus splits y en el borde
+# cruza a herdr, con auto-unzoom); si no, mueve el foco / redimensiona.
+[[keys.command]]
+key = "ctrl+h"
+type = "plugin_action"
+command = "herdr-splits.nav-left"
+description = "navigate left (vim/herdr)"
+
+[[keys.command]]
+key = "ctrl+j"
+type = "plugin_action"
+command = "herdr-splits.nav-down"
+description = "navigate down (vim/herdr)"
+
+[[keys.command]]
+key = "ctrl+k"
+type = "plugin_action"
+command = "herdr-splits.nav-up"
+description = "navigate up (vim/herdr)"
+
+[[keys.command]]
+key = "ctrl+l"
+type = "plugin_action"
+command = "herdr-splits.nav-right"
+description = "navigate right (vim/herdr)"
+
+[[keys.command]]
+key = "alt+h"
+type = "plugin_action"
+command = "herdr-splits.resize-left"
+description = "resize left (vim/herdr)"
+
+[[keys.command]]
+key = "alt+j"
+type = "plugin_action"
+command = "herdr-splits.resize-down"
+description = "resize down (vim/herdr)"
+
+[[keys.command]]
+key = "alt+k"
+type = "plugin_action"
+command = "herdr-splits.resize-up"
+description = "resize up (vim/herdr)"
+
+[[keys.command]]
+key = "alt+l"
+type = "plugin_action"
+command = "herdr-splits.resize-right"
+description = "resize right (vim/herdr)"
+
+# --- reviewr: sidebar de code review (persiyanov.reviewr) --------------------
+# Cmd depende de que el terminal reenvíe la tecla a herdr; si cmd+r no llega,
+# cambia la key a un binding con prefix (p. ej. "prefix+shift+r").
+[[keys.command]]
+key = "cmd+r"
+type = "plugin_action"
+command = "persiyanov.reviewr.toggle"
+description = "reviewr: toggle sidebar"
+
+# --- $EDITOR: pane temporal con el editor en el cwd del pane activo ----------
+# type = "pane" abre el pane en el workspace activo y lo cierra al salir del
+# editor. cd explícito por si new_cwd deja de ser "follow"; fallback a nvim
+# porque el server corre con /bin/sh -c (sin login shell, $EDITOR puede faltar).
+[[keys.command]]
+key = "cmd+e"
+type = "pane"
+command = "cd \"${HERDR_ACTIVE_PANE_CWD:-$HOME}\" && exec \"${EDITOR:-nvim}\""
+description = "abrir $EDITOR en un pane nuevo"
+
+# --- Ghostty: cmd+g abre nvim directo sobre ~/.config/ghostty/config ---------
+[[keys.command]]
+key = "cmd+g"
+type = "pane"
+command = "exec \"${EDITOR:-nvim}\" \"$HOME/.config/ghostty/config\""
+description = "editar config de ghostty"
+
+# --- PRs: cmd+p abre PRs propias y pendientes de review en fzf ---------------
+[[keys.command]]
+key = "cmd+p"
+type = "pane"
+command = "exec \"$HOME/.config/herdr/bar/prs-menu.sh\""
+description = "mis PRs y reviews pendientes (fzf)"
+
+# --- PRs: cmd+alt+p abre el dashboard gh-dash en un pane temporal ------------
+[[keys.command]]
+key = "cmd+alt+p"
+type = "pane"
+command = "exec gh dash"
+description = "PRs: dashboard (gh dash)"
+
+# --- PRs: cmd+shift+r elige PR → checkout en worktree → agente claude review -
+[[keys.command]]
+key = "cmd+shift+r"
+type = "pane"
+command = "exec \"$HOME/.config/herdr/bar/pr-review.sh\""
+description = "PRs: review con worktree + agente"
+
+# --- gwagent: cmd+shift+g picker de submódulos (tab / lazygit / claude) ------
+# Detecta si el pane activo está en un worktree de gwagent y opera sobre él.
+[[keys.command]]
+key = "cmd+shift+g"
+type = "pane"
+command = "exec \"$HOME/.config/herdr/bar/gwagent-submodules.sh\""
+description = "gwagent: submódulos (tab/lazygit/claude)"
+
+# --- gwagent: cmd+alt+g worktrees fullstack (abrir/crear/borrar) -------------
+[[keys.command]]
+key = "cmd+alt+g"
+type = "pane"
+command = "exec \"$HOME/.config/herdr/bar/gwagent-worktrees.sh\""
+description = "gwagent: worktrees (abrir/crear/borrar)"
+
+# --- Apariencia: mismo tema que tu tmux (rose-pine main) ---------------------
+[theme]
+name = "vesper"
+auto_switch = false
+
+# Fondos del chrome de herdr transparentes para dejar pasar la opacidad 0.9
+# de Ghostty (background-opacity). Si algún panel sigue opaco, añade también
+# surface0 / surface_dim = "transparent".
+[theme.custom]
+panel_bg = "transparent"
+
+# --- Tab bar: posición y colores (como tmux status-position/window-status-style)
+# Requiere el build local con [ui.tab_bar]; el binario estable lo ignora.
+[ui.tab_bar]
+position = "bottom-right"  # top, bottom, top-left/center/right, bottom-left/center/right
+command = "~/.config/herdr/ui --managed"  # script de la barra, gestionado por herdr (como sketchybarrc)
+# Colores opcionales; sin definir usan el tema activo.
+# active_fg = "#191724"
+# active_bg = "#ebbcba"
+# inactive_fg = "#908caa"
+# inactive_bg = "#26233a"
+
+[ui.toast]
+# Evita que un toast de un pane temporal ya cerrado capture clicks/teclas.
+# Las notificaciones siguen existiendo internamente, pero no se superponen a la UI.
+delivery = "off"
+
+[experimental]
+switch_ascii_input_source_in_prefix = true
+
+pane_history = true
+[ui]
+sidebar_collapsed_mode = "hidden"
+show_agent_labels_on_pane_borders = true
+# prefix+g (goto/navigator) abre mostrando solo workspaces; expande uno con
+# Space o escribe para buscar (la búsqueda revela tabs/panes que hagan match).
+# Requiere el build local con este flag; el binario estable ignora la clave.
+navigator_start_collapsed = true

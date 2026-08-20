@@ -1,0 +1,111 @@
+#!/usr/bin/env bash
+# ~/.config/herdr/ui — el "sketchybarrc" de herdr.
+#
+# herdr lo arranca y lo para solo, vía [ui.tab_bar] command en config.toml.
+# No lo ejecutes a mano; para probar una pasada: ~/.config/herdr/ui --once
+#
+# Layout (tabs a la derecha):
+# left = fecha/batería │ PRs/gwagent │ Codex/Claude
+# center = vacío   right = tabs
+set -uo pipefail
+
+# Colores catppuccin (a juego con el tema de herdr)
+PEACH="#fab387" GREEN="#a6e3a1"
+BLUE="#89b4fa" RED="#f38ba8" DIM="#6c7086"
+
+FAILS=0
+hb() {
+  if herdr bar "$@" >/dev/null 2>&1; then
+    FAILS=0
+  else
+    FAILS=$((FAILS + 1))
+    # herdr ya no está (o no entiende la API): no quedarse huérfano.
+    [ "$FAILS" -ge 12 ] && exit 1
+  fi
+}
+
+# Limpia indicadores retirados de versiones anteriores de esta configuración.
+hb remove cpu
+hb remove mem
+
+# Separadores sutiles entre sistema, trabajo e indicadores de IA.
+hb set sep-work --region left --order 25 --text "│" --fg "$DIM"
+hb set sep-ai --region left --order 45 --text "│" --fg "$DIM"
+
+update_prs() {
+  local prs count
+  prs=$(gh search prs --author @me --state open --json number 2>/dev/null) || prs=""
+  if [ -z "$prs" ] || [ "$prs" = "null" ]; then
+    hb set prs --region left --order 30 --icon "" --icon-fg "$DIM" --text "?"
+    return
+  fi
+  count=$(jq 'length' <<<"$prs")
+  if [ "$count" -gt 0 ]; then
+    hb set prs --region left --order 30 --icon "" --icon-fg "$GREEN" --text "${count} PRs"
+  else
+    hb set prs --region left --order 30 --icon "" --icon-fg "$DIM" --text "0 PRs"
+  fi
+}
+
+# gwagent: submódulos con cambios sin commitear (git status en la raíz no los
+# ve por ignore = all en .gitmodules). Se abre el picker con cmd+shift+g.
+GWAGENT="$HOME/sandbox/gwagent"
+update_gwagent() {
+  [ -f "$GWAGENT/.gitmodules" ] || return
+  local dirty=0 sub
+  while IFS= read -r sub; do
+    [ -e "$GWAGENT/$sub/.git" ] || continue
+    if [ -n "$(git -C "$GWAGENT/$sub" status --porcelain 2>/dev/null | head -1)" ]; then
+      dirty=$((dirty + 1))
+    fi
+  done < <(git config -f "$GWAGENT/.gitmodules" --get-regexp '\.path$' | awk '{print $2}')
+  if [ "$dirty" -gt 0 ]; then
+    hb set gwagent --region left --order 40 --icon "" --icon-fg "$PEACH" --text "${dirty}±"
+  else
+    hb set gwagent --region left --order 40 --icon "" --icon-fg "$DIM" --text "✓"
+  fi
+}
+
+update_datetime() {
+  hb set datetime --region left --order 10 --icon "󰃰" --icon-fg "$BLUE" \
+    --text "$(date '+%d/%m %H:%M')"
+}
+
+update_battery() {
+  local pct color icon batt
+  batt=$(pmset -g batt 2>/dev/null) || return
+  pct=$(grep -Eo '[0-9]+%' <<<"$batt" | head -1 | tr -d '%')
+  [ -z "$pct" ] && return
+  color="$GREEN" icon=""
+  [ "$pct" -le 50 ] && icon=""
+  [ "$pct" -le 20 ] && { icon=""; color="$RED"; }
+  grep -q "AC Power" <<<"$batt" && icon="󰂄"
+  hb set battery --region left --order 20 --icon "$icon" --icon-fg "$color" --text "${pct}%"
+}
+
+update_ai_limits() {
+  # Cada proveedor gestiona su cache/timeout y actualiza la barra en segundo
+  # plano, así una API lenta nunca retrasa cpu, fecha ni batería.
+  "$HOME/.config/herdr/bar/codex-usage.sh" &
+  "$HOME/.config/herdr/bar/claude-usage.sh" &
+}
+
+tick=0
+while true; do
+  # Si el server herdr que nos lanzó ya no existe, no quedarse huérfano.
+  if [ -n "${HERDR_SERVER_PID:-}" ] && ! kill -0 "$HERDR_SERVER_PID" 2>/dev/null; then
+    exit 0
+  fi
+  if [ $((tick % 6)) -eq 0 ]; then # cada 30s
+    update_datetime
+    update_battery
+  fi
+  if [ $((tick % 12)) -eq 0 ]; then # cada 60s (rate limit de gh search)
+    update_prs
+    update_gwagent # 13 git status; a 60s el coste es despreciable
+    update_ai_limits
+  fi
+  [ "${1:-}" = "--once" ] && exit 0
+  tick=$((tick + 1))
+  sleep 5
+done

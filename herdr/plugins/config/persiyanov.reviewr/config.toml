@@ -1,0 +1,8 @@
+# Config de reviewr (persiyanov.reviewr). Se relee en cada refresh/toggle.
+#
+# "vesper" viene del fork local linkado (~/sandbox/herdr-reviewr, rama
+# feat/vesper-theme): paleta + tmTheme hechos a partir del vesper oficial.
+# Si algún día vuelves al plugin gestionado (herdr plugin unlink + install)
+# sin que upstream haya publicado vesper, este valor caerá en catppuccin;
+# usa "rose-pine" como el sustituto más cercano en ese caso.
+theme = "vesper"

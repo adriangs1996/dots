@@ -1,12 +1,10 @@
 #!/usr/bin/env bash
 # ──────────────────────────────────────────────────────────────────────────────
-# 🖼️ SketchyBar
+# SketchyBar - Waybar-inspired configuration
 # ──────────────────────────────────────────────────────────────────────────────
 
-## ─────────────────────────────────────────────────────────────────────────────
-## ☕ Theme: homemade Catpuccin Mocha
-## ─────────────────────────────────────────────────────────────────────────────
-source "$CONFIG_DIR/theme/catppuccin.sh"
+source "$CONFIG_DIR/theme/current.sh"
+source "$CONFIG_DIR/scripts/app-font-fn.sh"
 
 PLUGIN_DIR="$CONFIG_DIR/plugins"
 EVENTS_DIR="$CONFIG_DIR/events"
@@ -15,57 +13,128 @@ ITEMS_DIR="$CONFIG_DIR/items"
 
 sketchybar --hotload on
 
+# ──────────────────────────────────────────────────────────────────────────────
+# Bar configuration
+# ──────────────────────────────────────────────────────────────────────────────
 barconf=(
   position=top
-  height=40
-  blur_radius=40
-  display=main
-  y_offset=10
-  color="${TRANSPARENT}"
+  height=55
+  blur_radius=30
+  # display=main
+  y_offset=3
+  margin=10
+  notch_offset=45
+  font_smoothing=on
+  padding_left=10
+  # padding_right=5
+  border_width=3
+  border_color="${_SSDF_CM_MANTLE_LIGHTER}"
+  corner_radius=20
+  color="${_SSDF_CM_MANTLE}"
   sticky="on"
 )
 
 sketchybar --bar "${barconf[@]}"
 
+# ──────────────────────────────────────────────────────────────────────────────
+# Default item styling
+# ──────────────────────────────────────────────────────────────────────────────
 default=(
-  padding_left=5
-  padding_right=5
-  icon.font="JetBrainsMono Nerd Font:Bold:17.0"
-  label.font="JetBrainsMono Nerd Font:Bold:14.0"
+  padding_left=2
+  padding_right=2
+  icon.font="JetBrainsMono Nerd Font:Bold:22.0"
+  label.font="JetBrainsMono Nerd Font:Bold:12.0"
   icon.color="${_SSDF_CM_SUBTEXT_1}"
   label.color="${_SSDF_CM_SUBTEXT_1}"
-  icon.padding_left=2
-  icon.padding_right=2
-  label.padding_left=2
-  label.padding_right=2
+  icon.padding_left=4
+  icon.padding_right=4
+  label.padding_left=4
+  label.padding_right=4
 )
 
 sketchybar --default "${default[@]}"
 
-### ────────────────────────────────────────────────────────────────────────────
-### Items
-### ────────────────────────────────────────────────────────────────────────────
+# ──────────────────────────────────────────────────────────────────────────────
+# LEFT SIDE - Logo + System Info
+# ──────────────────────────────────────────────────────────────────────────────
+source "$ITEMS_DIR/logo.sh"
+source "$ITEMS_DIR/cpu.sh"
+source "$ITEMS_DIR/mem.sh"
 
-### ---------------------------------------------------------------------------
-### Left Items
-### ---------------------------------------------------------------------------
-source "$EVENTS_DIR/aerospace.sh"
-
-### ---------------------------------------------------------------------------
-### Right Items
-### ---------------------------------------------------------------------------
-source "$CONFIG_DIR/items/time.sh"
-source "$CONFIG_DIR/items/date.sh"
-source "${CONFIG_DIR}/items/battery.sh"
-source "${CONFIG_DIR}/items/cpu.sh"
-source "${CONFIG_DIR}/items/mem.sh"
-
-sketchybar --add bracket right_island calendar clock battery cpu mem disk \
-  --set right_island background.border_width=2 \
-  background.border_color="${_SSDF_CM_SURFACE_2}" \
-  background.corner_radius=8 \
-  background.color="${_SSDF_CM_MANTLE}" \
-  background.height=40 \
+# Left bracket styling
+sketchybar --add bracket left_island logo separator cpu mem disk \
+  --set left_island \
+  background.corner_radius=20 \
+  background.color="${_SSDF_CM_MANTLE_LIGHTER}" \
+  background.height=32 \
   background.drawing=on
+
+# Spacer between left_island and notifications
+sketchybar --add item spacer_left left \
+  --set spacer_left \
+  width=25 \
+  background.drawing=off \
+  icon.drawing=off \
+  label.drawing=off
+
+# ──────────────────────────────────────────────────────────────────────────────
+# LEFT SIDE - Open PRs
+# ──────────────────────────────────────────────────────────────────────────────
+source "$ITEMS_DIR/open_prs.sh"
+
+sketchybar --add bracket notif_island notif.prs \
+  --set notif_island \
+  background.corner_radius=20 \
+  background.color="${_SSDF_CM_MANTLE_LIGHTER}" \
+  background.height=32 \
+  background.drawing=on
+
+# ──────────────────────────────────────────────────────────────────────────────
+# CENTER - Workspace + Tmux (Segmented Bar)
+# ──────────────────────────────────────────────────────────────────────────────
+source "$ITEMS_DIR/workspace.sh"
+# source "$ITEMS_DIR/tmux.sh"
+
+sketchybar --add bracket center_island ws_number tmux_sessions tmux_window \
+  --set center_island \
+  background.corner_radius=20 \
+  background.color="${_SSDF_CM_MANTLE_LIGHTER}" \
+  background.height=32 \
+  background.drawing=on
+
+# ──────────────────────────────────────────────────────────────────────────────
+# SPOTIFY
+# ──────────────────────────────────────────────────────────────────────────────
+
+source "$ITEMS_DIR/spotify.sh"
+
+sketchybar --add bracket spotify_island spotify.track spotify.next spotify.play spotify.prev \
+  --set spotify_island \
+  background.corner_radius=20 \
+  background.color="${_SSDF_CM_MANTLE_LIGHTER}" \
+  background.height=32 \
+  background.drawing=on
+
+# ──────────────────────────────────────────────────────────────────────────────
+# RIGHT SIDE - Status Items
+# ──────────────────────────────────────────────────────────────────────────────
+
+sketchybar --add item right_gap_after_spotify right \
+  --set right_gap_after_spotify \
+  width=12 \
+  background.drawing=off \
+  icon.drawing=off \
+  label.drawing=off
+
+source "$ITEMS_DIR/datetime.sh"
+
+sketchybar --add item right_gap_before_battery right \
+  --set right_gap_before_battery \
+  width=12 \
+  background.drawing=off \
+  icon.drawing=off \
+  label.drawing=off
+
+source "$ITEMS_DIR/battery.sh"
 
 sketchybar --update

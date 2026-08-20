@@ -1,14 +1,97 @@
- ../
-JetBrains
-SpecFlow
-configstore
-fish
-flutter
-github-copilot
-iterm2
-jgit
-neofetch
-packer
-yarn
-nvim
-tmuxinator
+# ~/.config as dotfiles repo — WHITELIST strategy.
+# Everything is ignored by default; only explicitly listed configs are tracked.
+# This prevents credentials/app-state (gcloud, gh, notion, containers, ...)
+# from ever being committed by accident.
+/*
+
+# --- repo meta ---
+!/.gitignore
+!/install.sh
+!/Brewfile
+!/README.md
+
+# --- tracked configs ---
+!/aerospace/
+!/agents/
+!/bat/
+!/borders/
+!/btop/
+!/gh-dash/
+!/ghostty/
+!/git/
+!/herdr/
+!/lsd/
+!/nvim/
+!/sketchybar/
+!/starship/
+!/starship.toml
+!/tmux/
+!/zsh/
+
+# --- Herdr: configuration only, never runtime state or installed plugins ---
+herdr/*
+!herdr/config.toml
+!herdr/install-local.sh
+!herdr/ui
+!herdr/bar/
+herdr/bar/*
+!herdr/bar/*.sh
+!herdr/plugins/
+herdr/plugins/*
+!herdr/plugins/config/
+herdr/plugins/config/*
+!herdr/plugins/config/persiyanov.reviewr/
+herdr/plugins/config/persiyanov.reviewr/*
+!herdr/plugins/config/persiyanov.reviewr/config.toml
+
+# --- credentials and private material inside tracked directories ---
+# The repository uses a directory whitelist, but sensitive files can still be
+# created inside those directories. Keep common credential and key formats out.
+**/.env
+**/.env.*
+**/*.env
+**/*.env.*
+**/*credential*
+**/*secret*
+**/*token*
+**/.netrc
+**/.npmrc
+**/.pypirc
+**/auth.json
+**/hosts.yml
+**/id_rsa
+**/id_dsa
+**/id_ecdsa
+**/id_ed25519
+**/*.key
+**/*.pem
+**/*.p8
+**/*.p12
+**/*.pfx
+**/*.jks
+**/*.keystore
+**/*.kdbx
+**/*.ovpn
+**/*.tfstate
+**/*.tfstate.*
+**/*.db
+**/*.db-*
+**/*.sqlite
+**/*.sqlite3
+
+# Public templates contain placeholders only and remain trackable.
+!**/.env.example
+!**/.env.*.example
+!**/*.example
+
+# --- junk / machine-local, even inside tracked dirs ---
+.DS_Store
+*.log
+*.bak
+*.backup.*
+
+# tmux plugins are cloned by tpm (install.sh bootstraps it)
+tmux/plugins/
+
+# runtime state, not config
+nvim/.luarc.json

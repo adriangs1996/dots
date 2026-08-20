@@ -1,0 +1,119 @@
+# ══════════════════════════════════════════════════════════════════════════════
+# Aurora Depths Theme for Ghostty - Emerald Edition (Soft/Muted)
+# Sophisticated emerald-first palette with WCAG AA compliance
+# Softer colors for comfortable extended coding sessions
+# ══════════════════════════════════════════════════════════════════════════════
+#
+# Color Palette Reference (Emerald Edition - Muted):
+# ──────────────────────────────────────────────────────────────────────────────
+# Backgrounds (ocean depth layers):
+#   bg0: #0f1419  (deepest - ocean abyss)
+#   bg1: #151c24  (elevated - twilight zone)
+#   bg2: #1c252f  (panels - midnight)
+#   bg3: #263140  (selections, highlights)
+#   bg4: #324050  (borders, separators)
+#
+# Foregrounds (softened):
+#   fg0: #d8e4e4  (primary text - soft white)
+#   fg1: #a8b8bc  (secondary text)
+#   fg2: #788894  (muted text)
+#   fg3: #4a5a68  (disabled text)
+#
+# Accents (muted/soft versions):
+#   emerald: #3eb489  (Functions - muted emerald)
+#   jade:    #2a9d6e  (Decorators - soft jade)
+#   aqua:    #4db0a0  (Keywords - muted teal)
+#   cyan:    #5aafcc  (Control flow - soft cyan)
+#   sky:     #6ba3d4  (Types - muted sky)
+#   azure:   #7a9dc4  (Type params - soft blue)
+#   seafoam: #8ec4a8  (Strings - muted seafoam)
+#   mint:    #6cc49a  (Success - soft mint)
+#   amber:   #d4a84a  (Warnings - muted amber)
+#   peach:   #d49a78  (Numbers - soft peach)
+#   coral:   #c47878  (Errors - muted coral)
+#   blue:    #8aaccc  (Variables - soft blue)
+#   rose:    #c48090  (Imports - muted rose)
+# ══════════════════════════════════════════════════════════════════════════════
+
+# Background (ocean abyss)
+background = #0f1419
+
+# Foreground (soft white for comfortable reading)
+foreground = #d8e4e4
+
+# Cursor (using muted emerald accent)
+cursor-color = #3eb489
+cursor-text = #0f1419
+
+# Selection (elevated surface with good visibility)
+selection-background = #263140
+selection-foreground = #d8e4e4
+
+# Split/border colors
+unfocused-split-opacity = 0.9
+
+# Window appearance
+window-padding-x = 12
+window-padding-y = 8
+window-padding-balance = true
+
+# ══════════════════════════════════════════════════════════════════════════════
+# ANSI Colors (0-15) - Emerald Edition (Muted)
+# ══════════════════════════════════════════════════════════════════════════════
+# All colors softened for comfortable viewing
+
+# Normal colors (0-7)
+# Black - elevated background
+palette = 0=#151c24
+# Red - muted coral (errors)
+palette = 1=#c47878
+# Green - soft mint (success)
+palette = 2=#6cc49a
+# Yellow - muted amber (warnings)
+palette = 3=#d4a84a
+# Blue - soft azure (variables)
+palette = 4=#7a9dc4
+# Magenta - muted rose (imports)
+palette = 5=#c48090
+# Cyan - soft cyan (types/control)
+palette = 6=#5aafcc
+# White - secondary text
+palette = 7=#a8b8bc
+
+# Bright colors (8-15)
+# Bright black - selection background
+palette = 8=#4a5568
+# Bright red - softer coral
+palette = 9=#d4a0a0
+# Bright green - softer mint
+palette = 10=#8cc4a0
+# Bright yellow - softer amber
+palette = 11=#d4c480
+# Bright blue - softer azure
+palette = 12=#8ab4cc
+# Bright magenta - softer rose
+palette = 13=#c4a0c4
+# Bright cyan - softer cyan
+palette = 14=#80c4d4
+# Bright white - primary text
+palette = 15=#d8e4e4
+
+# ══════════════════════════════════════════════════════════════════════════════
+# Cursor Shaders - Emerald Edition
+# ══════════════════════════════════════════════════════════════════════════════
+# Cursor Smear - Fluid hexagonal trailing effect
+# custom-shader = shaders/cursor_smear_emerald.glsl
+
+# ══════════════════════════════════════════════════════════════════════════════
+# Font configuration (example - adjust to your preference)
+# ══════════════════════════════════════════════════════════════════════════════
+# font-family = "JetBrains Mono"
+# font-size = 14
+# font-feature = calt
+# font-feature = liga
+
+# ══════════════════════════════════════════════════════════════════════════════
+# Additional visual settings for eye comfort
+# ══════════════════════════════════════════════════════════════════════════════
+# adjust-cell-height = 20%
+# minimum-contrast = 1.1

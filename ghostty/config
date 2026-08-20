@@ -49,35 +49,100 @@
 # 
 # Changing this configuration at runtime will only affect new terminals, i.e.
 # new windows, tabs, etc.
+# font-family = "Source Code Pro"
+# font-family = "Operator Mono Lig"
+# font-family = "SF Mono"
+# font-family = "Hack Nerd Font Mono"
+# font-family = "Inconsolata"
+# font-family = "Fira Code"
+# font-family = "JetBrains Mono"
+# font-family = "DankMono Nerd Font Mono"
+font-family = "Ioskeley Mono"
+# font-family = "CommitMonodev"
+# font-family = "Space Mono"
 # font-family = "MesloLGL Nerd Font Mono"
-# font-family = "Inconsolata SemiExpanded"
-font-family = "Cascadia Mono NF"
-# font-family = "MonoLisa Trial"
+# font-family = "MonaspiceNe Nerd Font Mono"
+# font-family = "Monaspace Argon Frozen"
+# font-family = "Monaspace Neon Frozen"
+# font-family = "Maple Mono Normal"
+# # font-family = "Cascadia Code NF"
+# font-family = "Victor Mono"
+# font-family = "Cascadia Code"
+# font-family = "Geist Mono"
+# font-family = "Chivo Mono"
+# font-family = "Datatype"
+# font-family = "Intel One Mono"
+# font-family = "Martian Mono"
+# font-family = "Roboto Mono"
+# font-family = "Red Hat Mono"
+# font-family = "Spline Sans Mono"
+# font-family = "Cascadia Mono NF"
+# font-family = "MonoLisa"
+# font-family = "DankMono Nerd Font Mono"
+# font-family = "Google Sans Code"
+# font-family = "Ubuntu Sans Mono"
+# font-family = "JuliaMono"
 # font-family = "Monaspace Neon"
 # font-family = "Monaspace Argon"
 # font-family = "BlexMono Nerd Font Mono"
 # font-family = "FiraCode Nerd Font Mono"
 # font-family = "Hack Nerd Font Mono"
-# font-family = "JetBrains Mono"
-# font-style = Book
-font-style = SemiLight
+# font-family = "JetBrainsMono Nerd Font Mono"
+# font-style = MonoLisa
+font-style = Medium
+# font-style-italic = Medium Italic
+# font-style-italic = Regular Italic
 
-font-family-bold = ""
-# font-family-italic = "Monaspace Radon"
-font-family-italic = ""
-font-family-bold-italic = ""
-font-size = 18
+# font-family-bold = ""
+# font-family-italic = "Monaspace Radon Frozen"
+# font-family-italic = "JetBrainsMono Nerd Font Mono"
+# font-family-bold-italic = ""
+font-size = 23
 background-opacity = 1
-adjust-cell-height = 30%
-font-thicken-strength = 180
-font-thicken = true
+adjust-cell-height = 50%
+# font-thicken-strength = 220
+# font-thicken = true
+# adjust-cell-width = 1
 # background-blur = 10
+#
+# OJO: con el Datatype-VariableFont_wdth,wght.ttf que hay instalado esto NO
+# hace nada. Ese build tiene los deltas de gvar en los gid 321-10848, pero su
+# cmap solo cubre los gid 0-319: interseccion cero. O sea, ningun caracter que
+# se pueda teclear tiene datos de variacion, y los ejes wght/wdth se quedan
+# congelados en la instancia por defecto (wght=400). Tampoco sirve font-style.
+# Estas lineas quedan listas por si aparece un build corregido o estaticos.
+# font-variation = wght=600
+
+# font-variation-bold = wght=700
+# font-variation-italic = wght=500
+# font-variation-bold-italic = wght=700
+# font-synthetic-style = bold,italic,bold-italic
+
+# font-codepoint-map = U+0040=JetBrains Mono
 
 # theme = Nord
+# theme = aurora-depths
+# theme = aurora-emerald
 # theme = Rose Pine
 # theme = Catppuccin Mocha
-theme = Kanagawa Wave
-foreground = "#d7d2cc"
+theme = vesper
+# background = #12120f
+# background = #181825
+# background = #171717
+# cursor-color = #89b4fa
+# cursor-text = #11111b
+# palette = 2=#58ffc7
+# palette = 7=#58ffc7
+# theme = TokyoNight Night
+# theme = TokyoNight Moon
+# theme = Catppuccin Frappe
+# theme = Kanagawa Wave
+# theme = Kanagawa Dragon
+# theme = Kanagawabones
+# theme = Dracula
+# background = "#1e2127"
+# background = "#191c22"
+# foreground = "#D8DEE9"
 
 
 # The named font style to use for each of the requested terminal font styles.
@@ -94,8 +159,7 @@ foreground = "#d7d2cc"
 # disabling the font style.
 
 font-style-bold = 
-font-style-italic = Medium
-font-style-bold-italic = default
+# font-style-bold-italic = default
 # Control whether Ghostty should synthesize a style if the requested style is
 # not available in the specified font-family.
 # 
@@ -126,88 +190,6 @@ font-style-bold-italic = default
 # explicitly disable it. You cannot partially disable `bold-italic`.
 # 
 # By default, synthetic styles are enabled.
-font-synthetic-style = bold,italic,bold-italic
-
-# Apply a font feature. To enable multiple font features you can repeat
-# this multiple times or use a comma-separated list of feature settings.
-# 
-# The syntax for feature settings is as follows, where `feat` is a feature:
-# 
-#   * Enable features with e.g. `feat`, `+feat`, `feat on`, `feat=1`.
-#   * Disabled features with e.g. `-feat`, `feat off`, `feat=0`.
-#   * Set a feature value with e.g. `feat=2`, `feat = 3`, `feat 4`.
-#   * Feature names may be wrapped in quotes, meaning this config should be
-#     syntactically compatible with the `font-feature-settings` CSS property.
-# 
-# The syntax is fairly loose, but invalid settings will be silently ignored.
-# 
-# The font feature will apply to all fonts rendered by Ghostty. A future
-# enhancement will allow targeting specific faces.
-# 
-# To disable programming ligatures, use `-calt` since this is the typical
-# feature name for programming ligatures. To look into what font features
-# your font has and what they do, use a font inspection tool such as
-# [fontdrop.info](https://fontdrop.info).
-# 
-# To generally disable most ligatures, use `-calt, -liga, -dlig`.
-# font-feature = `+ss01, +cv15, +cv20, +calt, +zero, +ss03, +ss19, +ss20`
-
-# Font size in points. This value can be a non-integer and the nearest integer
-# pixel size will be selected. If you have a high dpi display where 1pt = 2px
-# then you can get an odd numbered pixel size by specifying a half point.
-# 
-# For example, 13.5pt @ 2px/pt = 27px
-# 
-# Changing this configuration at runtime will only affect new terminals,
-# i.e. new windows, tabs, etc. Note that you may still not see the change
-# depending on your `window-inherit-font-size` setting. If that setting is
-# true, only the first window will be affected by this change since all
-# subsequent windows will inherit the font size of the previous window.
-# 
-# On Linux with GTK, font size is scaled according to both display-wide and
-# text-specific scaling factors, which are often managed by your desktop
-# environment (e.g. the GNOME display scale and large text settings).
-
-# A repeatable configuration to set one or more font variations values for
-# a variable font. A variable font is a single font, usually with a filename
-# ending in `-VF.ttf` or `-VF.otf` that contains one or more configurable axes
-# for things such as weight, slant, etc. Not all fonts support variations;
-# only fonts that explicitly state they are variable fonts will work.
-# 
-# The format of this is `id=value` where `id` is the axis identifier. An axis
-# identifier is always a 4 character string, such as `wght`. To get the list
-# of supported axes, look at your font documentation or use a font inspection
-# tool.
-# 
-# Invalid ids and values are usually ignored. For example, if a font only
-# supports weights from 100 to 700, setting `wght=800` will do nothing (it
-# will not be clamped to 700). You must consult your font's documentation to
-# see what values are supported.
-# 
-# Common axes are: `wght` (weight), `slnt` (slant), `ital` (italic), `opsz`
-# (optical size), `wdth` (width), `GRAD` (gradient), etc.
-font-variation = 
-
-font-variation-bold = 
-font-variation-italic = 
-font-variation-bold-italic = 
-# Force one or a range of Unicode codepoints to map to a specific named font.
-# This is useful if you want to support special symbols or if you want to use
-# specific glyphs that render better for your specific font.
-# 
-# The syntax is `codepoint=fontname` where `codepoint` is either a single
-# codepoint or a range. Codepoints must be specified as full Unicode
-# hex values, such as `U+ABCD`. Codepoints ranges are specified as
-# `U+ABCD-U+DEFG`. You can specify multiple ranges for the same font separated
-# by commas, such as `U+ABCD-U+DEFG,U+1234-U+5678=fontname`. The font name is
-# the same value as you would use for `font-family`.
-# 
-# This configuration can be repeated multiple times to specify multiple
-# codepoint mappings.
-# 
-# Changing this configuration at runtime will only affect new terminals,
-# i.e. new windows, tabs, etc.
-font-codepoint-map = 
 
 # Draw fonts with a thicker stroke, if supported.
 # This is currently only supported on macOS.
@@ -267,12 +249,11 @@ alpha-blending = native
 # 
 #   * Powerline glyphs will be adjusted along with the cell height so
 #     that things like status lines continue to look aligned.
-adjust-cell-width =
 
 # Distance in pixels or percentage adjustment from the bottom of the cell to the text baseline.
 # Increase to move baseline UP, decrease to move baseline DOWN.
 # See the notes about adjustments in `adjust-cell-width`.
-adjust-font-baseline = 2
+# adjust-font-baseline = 2
 
 # Distance in pixels or percentage adjustment from the top of the cell to the top of the underline.
 # Increase to move underline DOWN, decrease to move underline UP.
@@ -1763,7 +1744,10 @@ vt-kam-allowed = false
 # 
 # Changing this value at runtime and reloading the configuration will only
 # affect new windows, tabs, and splits.
-custom-shader = 
+# custom-shader = shaders/cursor_smear.glsl
+# custom-shader = shaders/cursor_smear_tokyonight.glsl
+# custom-shader = shaders/cursor_smear_catppuccin.glsl
+# custom-shader = shaders/cursor_smear_emerald.glsl
 
 # If `true` (default), the focused terminal surface will run an animation
 # loop when custom shaders are used. This uses slightly more CPU (generally
@@ -2258,4 +2242,29 @@ auto-update-channel =
 
 
 keybind = global:cmd+grave_accent=toggle_quick_terminal
+# config-file = config-tokyonight
 
+
+# KANAGAWA
+# palette = 0=#16161d
+# palette = 1=#c34043
+# palette = 2=#76946a
+# palette = 3=#c0a36e
+# palette = 4=#7e9cd8
+# palette = 5=#957fb8
+# palette = 6=#6a9589
+# palette = 7=#c8c093
+# palette = 8=#727169
+# palette = 9=#e82424
+# palette = 10=#98bb6c
+# palette = 11=#e6c384
+# palette = 12=#7fb4ca
+# palette = 13=#938aa9
+# palette = 14=#7aa89f
+# palette = 15=#dcd7ba
+#
+# background = 1f1f28
+# foreground = dcd7ba
+# cursor-color = c8c093
+# selection-background = 2d4f67
+# selection-foreground = c8c093

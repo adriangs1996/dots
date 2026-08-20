@@ -10,8 +10,10 @@ if ! tmux has -t "$SESSION_NAME" 2>/dev/null; then
 fi
 
 tmux popup \
-  -w '90%' \
-  -h '90%' \
+  -w '95%' \
+  -h '95%' \
+  -s "bg=#101010,fg=#ffffff" \
+  -S "fg=#505050" \
   -b rounded \
   -E \
   "tmux attach-session -t \"$SESSION_NAME\""
